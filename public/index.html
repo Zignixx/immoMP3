@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP3 Upload Service</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Page -->
+        <div id="loginPage" class="page">
+            <div class="card">
+                <h1>🎵 MP3 Upload Service</h1>
+                <form id="loginForm">
+                    <input type="text" id="username" placeholder="Username" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <div id="loginError" class="error"></div>
+            </div>
+        </div>
+
+        <!-- Main Page -->
+        <div id="mainPage" class="page" style="display: none;">
+            <div class="header">
+                <h1>🎵 MP3 Upload Service</h1>
+                <button id="logoutBtn" class="btn-secondary">Logout</button>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="card">
+                <h2>Upload MP3</h2>
+                <form id="uploadForm">
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".mp3" required>
+                        <label for="fileInput" class="upload-label">
+                            <span class="upload-icon">📁</span>
+                            <span>Click to select MP3 file or drag & drop</span>
+                        </label>
+                    </div>
+                    <button type="submit" id="uploadBtn">Upload</button>
+                </form>
+                <div id="uploadStatus"></div>
+            </div>
+
+            <!-- Link Result -->
+            <div id="linkResult" class="card" style="display: none;">
+                <h2>✅ Upload Successful</h2>
+                <div class="link-container">
+                    <input type="text" id="publicLink" readonly>
+                    <button id="copyBtn" class="btn-copy">Copy</button>
+                </div>
+                <p class="filename" id="uploadedFilename"></p>
+            </div>
+
+            <!-- Files List -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Uploaded Files</h2>
+                    <button id="refreshBtn" class="btn-secondary btn-small">Refresh</button>
+                </div>
+                <div id="filesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

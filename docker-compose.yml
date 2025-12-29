@@ -1,0 +1,18 @@
+services:
+  mp3-upload:
+    build: .
+    container_name: immo-mp3-service
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - PORT=3000
+      - LOGIN_USER=${LOGIN_USER:-admin}
+      - LOGIN_PASSWORD=${LOGIN_PASSWORD:-password}
+      - SESSION_SECRET=${SESSION_SECRET:-change-this-secret-key-in-production}
+    volumes:
+      - mp3-uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  mp3-uploads:
+    driver: local
